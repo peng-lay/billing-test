@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "billing-edc-tools",
+  "description": "Testing tools for the Billing-DEMO (EDC) app",
+  "owner": {
+    "name": "pengl"
+  },
+  "plugins": [
+    {
+      "name": "billing-edc",
+      "description": "Test the Billing-DEMO desktop app one scenario at a time with /billing-test, with a test report and an error report per run.",
+      "source": "./billing-edc",
+      "category": "testing"
+    }
+  ]
+}
