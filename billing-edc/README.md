@@ -9,7 +9,8 @@ Tests the Billing-DEMO desktop app (EDC, process `Oone`) one scenario at a time.
 
 ## Needs
 
-- **The Claude desktop app with Computer use on** (Settings → Computer use). It does not work in the VS Code extension: there, it stops with a message.
+- **The Claude desktop app, Code tab, local session.** Not Chat or Cowork: those only see the organization's plugin list, so `/billing-test` shows "isn't installed". Not the VS Code extension either: there, it stops with a message.
+- **Computer use on** in the Code tab (Windows; Team/Enterprise: an Owner turns it on in Organization settings → Capabilities; desktop app v18.33141.0 or later).
 - The Billing app open and signed in on the **Demo** server. Data-changing steps stop if the server isn't Demo.
 - Keep the screen awake: the 7-minute screensaver stops a run.
 
