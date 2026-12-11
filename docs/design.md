@@ -42,6 +42,15 @@ Computer use only works in the **Claude desktop app** with Computer use turned o
 - `errors.md`: only when something failed. One entry per problem in the DEF format: steps, expected, actual, frequency, evidence. If it matches a known defect (DEF-01 to DEF-13), it says "DEF-xx reproduced" instead of filing a new one.
 - `evidence/*.png`: screenshots, `step-NN-<what>.png`.
 
+## Learning (v0.2, 11/12/2026)
+
+Asked for by the tester: learn new test cases by itself and do what the tester says.
+
+- UAT plan and run log are searched on every run, so new cases and defects need no release.
+- New scenarios are saved automatically as LC-NNN in `learned.md`, outside the plugin folder because updates replace it.
+- Facts need the tester's word. Otherwise a wrong one could hide a real defect.
+- Learned content is never approval and can't loosen the Demo, approval, payment or masking rules.
+
 ## Plugin layout
 
 ```

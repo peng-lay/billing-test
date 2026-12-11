@@ -1,11 +1,12 @@
 # Billing-DEMO app knowledge
 
-Taken from the UAT at `D:\Testing\UAT BILLING` (07–10/12/2026, app v12.3.3.820 → v12.4.4.120). If what's on screen differs from this file, trust the screen and say so in the report.
+Taken from the UAT at `D:\Testing\UAT BILLING` (07–11/12/2026, app v12.3.3.820 → v12.4.4.120). If what's on screen differs from this file, trust the screen and say so in the report.
 
 ## Environment
 
-- Windows desktop app, Demo server, company EDC-TBK. Branches seen: TBK-HQ (company default), TBK-MM, TBK-PK.
-- The header shows the user, branch, server and version. **The server must read Demo before any step that changes data.**
+- Windows desktop app, Demo server, company EDC-TBK. Branches: TBK-HQ (company default), TBK-MM, TBK-PK, TBK-CK.
+- The sign-in window also offers other servers, including Production. This plugin runs on **Demo only**: Demo1, SIT, UAT and the rest don't count.
+- The header and status bar show the user, branch, server and version. The window title shows the company. **The server must read Demo before any step that changes data.**
 - Demo is restored every night. Records from earlier days are gone, so make what you need in the run.
 - The window may be hidden by the PC screensaver after 7 minutes. Long runs need the screen kept awake.
 
@@ -38,12 +39,23 @@ The General checks (login, navigation) cover the whole app, not one tab.
 | Counter | Payments → Payment Counter. Deposits need a **Bond** counter; a Normal counter greys the deposit out with no message. |
 | IN | Customer installation number (8 digits). |
 
+## Switching branch or company (X-06, X-07)
+
+- Use the picker in the status bar. The app restarts by itself with no new sign-in, and the status bar (and the window title, for a company) shows the new one.
+- The picker offers only what Security > Users gives the account.
+- **Limited to the session branch:** Billing Sessions, schedules, batches and groups, issue history, counters and payments, customer lists such as Awaiting Connection, Energy lists, and the billing, deposit, payment, customer, energy and GL reports (these have their own branch filter). Rows from another branch there are a question for the tester, not a Fail.
+- **Covers the whole company:** customer search. Each company has its own customer number prefix.
+- **Shared by everyone:** Automatic Readings, reading devices, settings.
+- The same group code (for example 009) can exist on two branches with different batches. Say which branch.
+- Lists with a company filter start on the session's company.
+
 ## Expected timings (so slow is not reported as broken)
 
 - Start Billing: about 75 s for one location. Issue Invoice: up to about 5 min.
 - First invoice print preview can stay blank for about 95 s. The second loads in about 20 s.
 - Saving a new customer location: about 80 s. Bank Payments: up to 90 s.
-- Some reports take 4–7 minutes.
+- Saving an Other Operation: over a minute.
+- Some reports take 4–7 minutes. The server connection error after about 5 minutes is DEF-02.
 - Lists may show "no data" while still loading. Wait, or reopen, before calling a list empty.
 
 Report a wait beyond these as a Fail, with the time.
@@ -57,12 +69,26 @@ Report a wait beyond these as a Fail, with the time.
 - The branch matters: some lists are empty on TBK-HQ and full on TBK-MM.
 - Saving a payment prints a receipt to Microsoft Print to PDF and leaves a 0-byte file in Documents.
 
+- Receive Payment fills in the amount rounded down to 100 riel, so a 50 KHR balance starts at 0.
+- Other Payment Operations saves without asking for confirmation. Open, Close and Reopen Counter do ask.
+- Start Billing with nothing selected is refused. Validate stops on a missing reading. Issue shows what it will act on first.
+- Typing in Cabin Branch Transfer's note is cut to 50 characters. Adding the same meter twice in Start Service is ignored with no message.
+
+## Open questions: note them, don't Fail on them
+
+Waiting for the business owner. The UAT run log may have newer answers.
+
+- Invoice: two totals at the bottom (BIL-05).
+- Deposit, Invoice and Connection Transactions shows other companies' rows (M-EDC-07).
+- Reports: billing dates inside the period listed as not billed (RPT-BIL-04); Other Receipts missing from its list (RPT-PAY-04); penalty interest compounds daily (RPT-PAY-07); consolidated GL and receipt totals differ (RPT-CON-01/04); negative net deposit (RPT-CON-05).
+- EDC App users listed twice (M-EDC-09). A newly linked social account is refused as not linked (M-CUS-06).
+
 ## Known defects: report a match as "DEF-xx reproduced"
 
 | ID | Where | How to recognise it |
 |---|---|---|
 | DEF-01 | Billing Sessions | Switching status Invoiced → Not yet invoiced → All changes the chosen date, and the list goes empty |
-| DEF-02 | Offline Payment List and slow reports | Server connection error window (តំណរភ្ជាប់ទៅកាន់ម៉ាស៊ីនមេ មានបញ្ហា!) appears later, over another screen |
+| DEF-02 | Offline Payment List, Pending Customer Transmissions, Data Operations and slow reports | Server connection error window (តំណរភ្ជាប់ទៅកាន់ម៉ាស៊ីនមេ មានបញ្ហា!) appears later, over another screen |
 | DEF-03 | Pending Customer Transmissions | Opens with all rows ticked, and the button says Resend (all) |
 | DEF-04 | Status change report | Staff name wraps and the second line is cut off |
 | DEF-05 | Credit Control | Old debt does not go down after a payment (not followed up) |

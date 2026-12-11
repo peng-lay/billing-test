@@ -1,7 +1,7 @@
 {
   "name": "billing-edc",
   "description": "Test the Billing-DEMO desktop app (EDC) one scenario at a time with /billing-test, and get a test report and an error report per run.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "pengl"
   }
